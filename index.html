@@ -58,13 +58,13 @@ h1,h2,h3,.price,.chip,.tabbtn{font-family:'Changa','Cairo',sans-serif}
   transition:opacity .5s ease, visibility .5s;
 }
 #splash.hide{opacity:0;visibility:hidden}
-#splash .ring{
-  width:130px;height:130px;border-radius:50%;padding:5px;
-  background:conic-gradient(from 0deg,#ff9d00,#ff3d00,#ffc61a,#ff9d00);
-  animation:spin 2.4s linear infinite, pop .5s ease;
-  box-shadow:0 16px 40px rgba(217,33,44,.35);
-}
-#splash .ring img{width:100%;height:100%;border-radius:50%;object-fit:cover;background:#fff}
+#splash .ring{position:relative;width:min(62vw,240px);height:min(62vw,240px);border-radius:50%;animation:pop .5s ease}
+#splash .ring::before{content:"";position:absolute;inset:-12px;border-radius:50%;
+  background:conic-gradient(from 0deg,#ff9d00,#ff3d00,#ffc61a,transparent 70%,#ff9d00);animation:spin 1.8s linear infinite;
+  -webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 6px),#000 calc(100% - 5px));
+  mask:radial-gradient(farthest-side,transparent calc(100% - 6px),#000 calc(100% - 5px))}
+#splash .ring img{position:relative;width:100%;height:100%;border-radius:50%;object-fit:cover;box-shadow:0 18px 44px rgba(217,33,44,.4);animation:pulse 1.8s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.04)}}
 #splash .s-name{font-family:'Changa';font-weight:800;font-size:1.5rem;color:var(--red)}
 #splash .s-tag{font-weight:700;font-size:.85rem;color:var(--splash-tag)}
 @keyframes spin{to{transform:rotate(360deg)}}
@@ -349,8 +349,7 @@ body.hasbar .toast{bottom:calc(var(--tabbar-h) + env(safe-area-inset-bottom) + 8
 <body>
 
 <div id="splash">
-  <div class="ring"><img data-img="logo" alt="شواية بلادي"></div>
-  <div class="s-name">شواية بلادي البخاري</div>
+  <div class="ring"><img data-i2="cover" alt="شواية بلادي البخاري"></div>
   <div class="s-tag">البخاري على أصوله 🔥</div>
 </div>
 
