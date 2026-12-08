@@ -1,0 +1,16 @@
+{
+  "name": "مطعم شواية بلادي البخاري",
+  "short_name": "شواية بلادي",
+  "description": "منيو مطعم شواية بلادي البخاري - الخابورة. اطلب عبر واتساب.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "dir": "rtl",
+  "lang": "ar",
+  "background_color": "#fff7e6",
+  "theme_color": "#d9212c",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}
