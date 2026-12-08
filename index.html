@@ -338,6 +338,12 @@ body.hasbar .toast{bottom:calc(var(--tabbar-h) + env(safe-area-inset-bottom) + 8
 .eimg{width:130px;height:130px;border-radius:50%;margin:0 auto 10px;display:block;box-shadow:var(--shadow)}
 .info-card .r-big{width:170px;height:170px;border-radius:50%;margin:0 auto 12px;display:block;box-shadow:var(--shadow)}
 .info-card .r-med{width:110px;height:110px;border-radius:50%;margin:0 auto 8px;display:block;box-shadow:var(--shadow)}
+.stats .st-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.st{background:var(--bg2);border-radius:16px;padding:12px 4px;border:1px solid var(--border)}
+.st b{display:block;font-family:'Changa';font-weight:800;font-size:1.5rem;color:var(--red);line-height:1.2}
+[data-theme="dark"] .st b{color:var(--yellow)}
+.st span{font-size:.72rem;font-weight:700;color:var(--muted2)}
+.st-note{margin-top:10px;font-size:.66rem;color:var(--muted);font-weight:600}
 </style>
 </head>
 <body>
@@ -438,6 +444,15 @@ body.hasbar .toast{bottom:calc(var(--tabbar-h) + env(safe-area-inset-bottom) + 8
         <div class="r-line">رأيك يهمنا، شاركنا تجربتك</div>
         <a class="r-wa" href="https://wa.me/96876333279?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%AD%D8%A7%D8%A8%D8%A8%20%D8%A3%D8%B4%D8%A7%D8%B1%D9%83%D9%83%D9%85%20%D8%B1%D8%A3%D9%8A%D9%8A">شاركنا رأيك 💬</a>
       </div>
+      <div class="info-card stats">
+        <div class="r-name">📊 إحصائيات الموقع</div>
+        <div class="st-grid">
+          <div class="st"><b id="stVisits">…</b><span>زيارة</span></div>
+          <div class="st"><b id="stUnique">…</b><span>زائر مختلف</span></div>
+          <div class="st"><b id="stOrders">…</b><span>طلب اتبعت</span></div>
+        </div>
+        <div class="st-note">أرقام حقيقية بتتحدث تلقائيًا. بنحسب العدد بس، من غير أي بيانات شخصية.</div>
+      </div>
       <div class="credit-card">
         <div class="cr"><span class="spark">✦</span> تصميم بواسطة <b>محمد عبدالواحد</b> <span class="spark">✦</span><br>
         <a href="https://wa.me/96871787129">+968 7178 7129</a></div>
@@ -513,6 +528,26 @@ function toggleTheme(){setTheme(rootEl.dataset.theme==='dark'?'light':'dark');}
   setTheme(m);
 })();
 
+/* stats counters (abacus.jasoncameron.dev, counts only, no personal data) */
+const CNS='shawaya-blady-bukhari-menu',CAPI='https://abacus.jasoncameron.dev/';
+const isLocal=/^(localhost|127\.)/.test(location.hostname);
+function cnt(key,hit){
+  if(isLocal&&hit)return Promise.resolve(null);
+  return fetch(CAPI+(hit?'hit/':'get/')+CNS+'/'+key,{keepalive:!!hit}).then(r=>r.json()).then(j=>typeof j.value==='number'?j.value:null).catch(()=>null);
+}
+function setStat(id,v){const e=document.getElementById(id);if(e)e.textContent=v==null?'—':v.toLocaleString('en-US');}
+function loadStats(){
+  [['visits','stVisits'],['unique','stUnique'],['orders','stOrders']].forEach(([k,id])=>cnt(k,false).then(v=>setStat(id,v)));
+}
+(function(){
+  let newSession=false,newDevice=false;
+  try{if(!sessionStorage.getItem('sb-v')){sessionStorage.setItem('sb-v','1');newSession=true;}
+      if(!localStorage.getItem('sb-u')){localStorage.setItem('sb-u','1');newDevice=true;}}catch(e){}
+  const jobs=[];
+  if(newSession)jobs.push(cnt('visits',true));
+  if(newDevice)jobs.push(cnt('unique',true));
+  Promise.all(jobs).then(loadStats);
+})();
 /* assign images */
 document.querySelectorAll('[data-i2]').forEach(el=>{if(window.IMG2&&IMG2[el.dataset.i2])el.src=IMG2[el.dataset.i2];});
 document.querySelectorAll('[data-img]').forEach(el=>{if(window.IMG&&IMG[el.dataset.img])el.src=IMG[el.dataset.img];});
@@ -552,6 +587,7 @@ function switchView(v){
   document.querySelectorAll('.view').forEach(s=>s.classList.toggle('active',s.id==='view-'+v));
   window.scrollTo(0,0);
   if(v==='cart')renderCart();
+  if(v==='info')loadStats();
   updateBar();
 }
 
@@ -651,6 +687,7 @@ function sendOrder(){
   const nt=(document.getElementById('custNotes')||{}).value?.trim();
   if(nm)msg+='👤 الاسم: '+nm+'\n';
   if(nt)msg+='📝 ملاحظات: '+nt+'\n';
+  cnt('orders',true);
   window.open('https://wa.me/'+WA_NUMBER+'?text='+encodeURIComponent(msg),'_blank');
 }
 function inquire(what){
