@@ -316,6 +316,28 @@ body.hasbar .toast{bottom:calc(var(--tabbar-h) + env(safe-area-inset-bottom) + 8
 .fam .addbtn{width:100%;margin-top:10px;padding:12px;font-size:.95rem}
 .fam .note2{font-size:.66rem;color:#a89878;margin-top:8px;text-align:center}
 @media (prefers-reduced-motion:reduce){.steam i,.pick::after{animation:none}.rv{opacity:1;transform:none;transition:none}}
+
+/* ---------- v9: restaurant artwork ---------- */
+.picwrap{width:150px}
+.hero-mini .pic{width:150px;height:150px;border-radius:50%;overflow:visible;border:none;transform:none;box-shadow:0 12px 28px rgba(120,20,20,.3);background:none;margin-bottom:12px}
+.hero-mini .pic img{border-radius:50%;object-fit:contain}
+.chip .ic{width:30px;height:30px;border-radius:50%;background:none;overflow:hidden}
+.chip .ic img{width:100%;height:100%;display:block;border-radius:50%}
+.chip{padding:4px 14px 4px 5px}
+.chip.on .ic{background:none;box-shadow:0 0 0 2px rgba(255,255,255,.85)}
+.sec-head img.circ{width:68px;height:68px;border-radius:50%;border:none;object-fit:contain;background:none;filter:drop-shadow(0 3px 6px rgba(0,0,0,.45))}
+.tabbtn .ic{display:flex;height:32px;align-items:center}
+.tabbtn .ic img{width:30px;height:30px;border-radius:50%;display:block;opacity:.6;filter:saturate(.6);transition:all .18s}
+.tabbtn.on .ic img{opacity:1;filter:none;box-shadow:0 0 0 2px var(--yellow)}
+.promo{display:flex;align-items:center;gap:12px;padding:14px;border-radius:22px;border:3px solid var(--yellow);box-shadow:var(--shadow);
+  background:linear-gradient(135deg,#2a211a,#14100c);color:#fff}
+.promo img{width:104px;height:104px;border-radius:50%;flex:0 0 auto;filter:drop-shadow(0 4px 8px rgba(0,0,0,.5))}
+.promo .pm-b{flex:1;min-width:0}
+.promo .pm-t{font-family:'Changa';font-weight:800;font-size:1.15rem;color:var(--yellow)}
+.promo .pm-s{font-size:.76rem;color:#cbbf9f;font-weight:600;margin:3px 0 10px;line-height:1.5}
+.eimg{width:130px;height:130px;border-radius:50%;margin:0 auto 10px;display:block;box-shadow:var(--shadow)}
+.info-card .r-big{width:170px;height:170px;border-radius:50%;margin:0 auto 12px;display:block;box-shadow:var(--shadow)}
+.info-card .r-med{width:110px;height:110px;border-radius:50%;margin:0 auto 8px;display:block;box-shadow:var(--shadow)}
 </style>
 </head>
 <body>
@@ -341,7 +363,7 @@ body.hasbar .toast{bottom:calc(var(--tabbar-h) + env(safe-area-inset-bottom) + 8
 <main>
   <div class="view active" id="view-menu">
     <div class="hero-mini">
-      <div class="picwrap"><div class="steam"><i></i><i></i><i></i></div><div class="pic"><img data-img="hero" alt="بخاري"></div></div>
+      <div class="picwrap"><div class="steam"><i></i><i></i><i></i></div><div class="pic"><img data-i2="cover" alt="شواية بلادي"></div></div>
       <h1>قائمة شواية بلادي</h1>
       <div class="tag">🔥 البخاري على أصوله 🔥</div>
       <div class="addr">📍 <b>الخابورة — السرجات، مقابل دوار المحكمة</b></div>
@@ -360,6 +382,10 @@ body.hasbar .toast{bottom:calc(var(--tabbar-h) + env(safe-area-inset-bottom) + 8
 <div class="note2">الأصناف والأسعار من المنيو نفسه</div></div>
       <div class="sp-title">🌟 أطباقنا المميزة</div>
       <div class="sp-grid">
+        <div class="promo"><img data-i2="banq" alt="العزائم"><div class="pm-b"><div class="pm-t">العزائم والمناسبات</div><div class="pm-s">للتجمعات والعزائم الكبيرة، اسأل عن التفاصيل والأسعار</div>
+          <button class="addbtn" onclick="inquire('العزائم والمناسبات')">اسأل على واتساب 💬</button></div></div>
+        <div class="promo"><img data-i2="offers" alt="العروض"><div class="pm-b"><div class="pm-t">العروض</div><div class="pm-s">اسأل عن العروض الحالية في المطعم</div>
+          <button class="addbtn" onclick="inquire('العروض الحالية')">اسأل عن العروض 💬</button></div></div>
         <div class="sp-card">
           <img data-img="zabiha" alt="ذبيحة">
           <div class="sp-body">
@@ -397,7 +423,7 @@ body.hasbar .toast{bottom:calc(var(--tabbar-h) + env(safe-area-inset-bottom) + 8
   <div class="view" id="view-info">
     <div class="info-wrap">
       <div class="info-card">
-        <img class="r-logo" data-img="logo" alt="شعار المطعم">
+        <img class="r-big" data-i2="contact" alt="تواصل معنا">
         <div class="r-name">مطعم شواية بلادي البخاري</div>
         <div class="r-line">📍 الخابورة — السرجات، مقابل دوار المحكمة</div>
         <div class="r-line">🔥 البخاري على أصوله</div>
@@ -405,6 +431,12 @@ body.hasbar .toast{bottom:calc(var(--tabbar-h) + env(safe-area-inset-bottom) + 8
           <a class="r-phone" href="tel:+96876333279">+968 7633 3279</a>
           <a class="r-wa" href="https://wa.me/96876333279">واتساب 💬</a>
         </div>
+      </div>
+      <div class="info-card">
+        <img class="r-med" data-i2="reviews" alt="آراء العملاء">
+        <div class="r-name">آراء العملاء</div>
+        <div class="r-line">رأيك يهمنا، شاركنا تجربتك</div>
+        <a class="r-wa" href="https://wa.me/96876333279?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%AD%D8%A7%D8%A8%D8%A8%20%D8%A3%D8%B4%D8%A7%D8%B1%D9%83%D9%83%D9%85%20%D8%B1%D8%A3%D9%8A%D9%8A">شاركنا رأيك 💬</a>
       </div>
       <div class="credit-card">
         <div class="cr"><span class="spark">✦</span> تصميم بواسطة <b>محمد عبدالواحد</b> <span class="spark">✦</span><br>
@@ -416,15 +448,17 @@ body.hasbar .toast{bottom:calc(var(--tabbar-h) + env(safe-area-inset-bottom) + 8
 
 <div class="fbar" id="fbar"><div class="fb-info" onclick="switchView('cart')"><div class="fb-count" id="fbCount">0</div><div><div class="fb-l">عرض الطلب</div><div class="fb-t" id="fbTotal"></div></div></div><button class="fb-send" onclick="sendOrder()">أرسل على واتساب 💬</button></div>
 <nav class="tabbar">
-  <button class="tabbtn on" data-view="menu"><span class="ic">🍽️</span>المنيو</button>
-  <button class="tabbtn" data-view="special"><span class="ic">🌟</span>مميزة</button>
-  <button class="tabbtn" data-view="cart"><span class="ic">🧾</span>طلبك<span class="badge" id="cartBadge" style="display:none">0</span></button>
-  <button class="tabbtn" data-view="info"><span class="ic">ℹ️</span>المطعم</button>
+  <button class="tabbtn on" data-view="menu"><span class="ic"><img data-i2="menu" alt=""></span>المنيو</button>
+  <button class="tabbtn" data-view="special"><span class="ic"><img data-i2="offers" alt=""></span>مميزة</button>
+  <button class="tabbtn" data-view="cart"><span class="ic"><img data-i2="orders" alt=""></span>طلبك<span class="badge" id="cartBadge" style="display:none">0</span></button>
+  <button class="tabbtn" data-view="info"><span class="ic"><img data-i2="contact" alt=""></span>المطعم</button>
 </nav>
 
 <div class="toast" id="toast"></div>
 
 <script src="imgs.js"></script>
+<script src="imgs2.js"></script>
+<script src="imgs3.js"></script>
 <script>
 const WA_NUMBER='96876333279';
 const MENU=[
@@ -452,6 +486,7 @@ const MENU=[
   ['مهلبيه',0.300],['بقلاوه مشكل',0.800],['فستق تركي',1.000],['كيكه مع الحليب',0.800]]},
 ];
 const cart={};
+const CAT_IMG={chicken:'bukhari',sandwich:'sand',appet:'appet',fish:'fish',grills:'foodmenu',dessert:'dessert'};
 const PICKS=new Set(['حبه الفحم مع العيش','كباب لحم','صالونه لحم','حمص','بقلاوه مشكل']);
 function iconFor(cat,name){
   const m={chicken:'🍗',sandwich:'🥙',salads:'🥗',fish:'🐟',salona:'🍲',appet:'🧆',grills:'🍢',dessert:'🍰'};
@@ -479,19 +514,20 @@ function toggleTheme(){setTheme(rootEl.dataset.theme==='dark'?'light':'dark');}
 })();
 
 /* assign images */
+document.querySelectorAll('[data-i2]').forEach(el=>{if(window.IMG2&&IMG2[el.dataset.i2])el.src=IMG2[el.dataset.i2];});
 document.querySelectorAll('[data-img]').forEach(el=>{if(window.IMG&&IMG[el.dataset.img])el.src=IMG[el.dataset.img];});
 
 /* build menu */
 const nav=document.getElementById('catnav'),main=document.getElementById('menu');
 MENU.forEach(cat=>{
   const chip=document.createElement('button');
-  chip.className='chip';chip.innerHTML=`<span class="ic">${cat.icon}</span>${cat.short}`;chip.dataset.target=cat.id;
+  chip.className='chip';chip.innerHTML=`<span class="ic">${CAT_IMG[cat.id]&&window.IMG2?`<img src="${IMG2[CAT_IMG[cat.id]]}" alt="">`:cat.icon}</span>${cat.short}`;chip.dataset.target=cat.id;
   chip.onclick=()=>document.getElementById('sec-'+cat.id).scrollIntoView({behavior:'smooth'});
   nav.appendChild(chip);
   const sec=document.createElement('section');sec.id='sec-'+cat.id;sec.className='cat';
   const card=document.createElement('div');card.className='sec-card';
   card.innerHTML=`<div class="sec-head">
-    <img src="${window.IMG?IMG[cat.img]:''}" alt="${cat.title}">
+    <img ${CAT_IMG[cat.id]&&window.IMG2?`class="circ" src="${IMG2[CAT_IMG[cat.id]]}"`:`src="${window.IMG?IMG[cat.img]:''}"`} alt="${cat.title}">
     <div><h2>${cat.title}</h2><div class="count">${cat.items.length} أصناف</div></div></div>`;
   cat.items.forEach(([name,price,note])=>{
     const row=document.createElement('div');row.className='item';row.dataset.name=name;
@@ -587,7 +623,7 @@ function renderCart(){
   const{c,t}=totals();
   if(c===0){
     wrap.innerHTML=`<div class="cart-card"><div class="empty-cart">
-      <div class="big">🛒</div>سلتك فاضية.. اختار من المنيو 😋<br>
+      <img class="eimg" src="${window.IMG2?IMG2.orders:''}" alt=""><div style="height:2px"></div>سلتك فاضية.. اختار من المنيو 😋<br>
       <button class="go" onclick="switchView('menu')">روح للمنيو 🍽️</button></div></div>`;
     return;
   }
