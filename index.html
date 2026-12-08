@@ -109,17 +109,24 @@ h1,h2,h3,.price,.chip,.tabbtn{font-family:'Changa','Cairo',sans-serif}
 .hero-mini .addr b{color:var(--red)}
 [data-theme="dark"] .hero-mini .addr b{color:var(--yellow)}
 .catnav{
-  position:sticky;top:var(--appbar-h);z-index:90;display:flex;gap:8px;overflow-x:auto;
-  padding:10px 12px;background:var(--nav-bg);backdrop-filter:blur(10px);
+  position:sticky;top:var(--appbar-h);z-index:90;display:flex;gap:9px;overflow-x:auto;
+  padding:12px 14px;background:var(--nav-bg);backdrop-filter:blur(12px);
   scrollbar-width:none;border-bottom:1px solid var(--border);
+  -webkit-mask-image:linear-gradient(to left,transparent,#000 24px,#000 calc(100% - 24px),transparent);
+  mask-image:linear-gradient(to left,transparent,#000 24px,#000 calc(100% - 24px),transparent);
 }
 .catnav::-webkit-scrollbar{display:none}
 .chip{
-  flex:0 0 auto;border:2px solid var(--chip-border);background:var(--chip-bg);color:var(--chip-text);
-  font-weight:700;font-size:.8rem;padding:6px 14px;border-radius:999px;cursor:pointer;
-  transition:all .18s;white-space:nowrap;
+  flex:0 0 auto;display:flex;align-items:center;gap:8px;
+  border:1.5px solid var(--border);background:var(--card);color:var(--chip-text);
+  font-weight:700;font-size:.82rem;padding:5px 13px;border-radius:999px;cursor:pointer;
+  transition:all .22s ease;white-space:nowrap;box-shadow:0 1px 3px rgba(0,0,0,.07);
 }
-.chip.on{background:var(--contrast);color:var(--contrast-text);border-color:var(--contrast);transform:scale(1.05)}
+.chip .ic{display:flex;align-items:center;justify-content:center;width:27px;height:27px;
+  border-radius:10px;background:var(--bg2);font-size:.98rem;transition:all .22s ease}
+.chip.on{background:linear-gradient(135deg,var(--red),#a3131c);color:#fff;border-color:transparent;
+  box-shadow:0 5px 14px rgba(190,20,30,.38);transform:translateY(-1px)}
+.chip.on .ic{background:rgba(255,255,255,.2)}
 section.cat{max-width:560px;margin:0 auto;padding:8px 14px 4px;scroll-margin-top:118px}
 .sec-card{background:var(--card);border-radius:20px;box-shadow:var(--shadow);overflow:hidden;margin-top:12px;border:1px solid var(--border)}
 .sec-head{position:relative;display:flex;align-items:center;gap:12px;padding:13px 14px;
@@ -364,27 +371,27 @@ section.cat{max-width:560px;margin:0 auto;padding:8px 14px 4px;scroll-margin-top
 <script>
 const WA_NUMBER='96876333279';
 const MENU=[
- {id:'chicken',title:'قائمة دجاج',img:'chicken',items:[
+ {id:'chicken',title:'قائمة دجاج',img:'chicken',icon:'🍗',short:'دجاج',items:[
   ['حبه الفحم مع العيش',3.800],['نصف الفحم مع العيش',1.900],
   ['حبه شوايه مع العيش',3.600],['نصف شوايه مع العيش',1.700],
   ['حبه الفحم ساده',2.600],['حبه شوايه ساده',2.400]]},
- {id:'sandwich',title:'قائمة سندويش',img:'sandwich',items:[
+ {id:'sandwich',title:'قائمة سندويش',img:'sandwich',icon:'🥪',short:'سندويش',items:[
   ['سندويش كباب لحم',0.800],['سندويش كباب دجاج',0.700],
   ['سندويش تكه لحم',0.800],['سندويش شيش طاوق',0.700]]},
- {id:'appet',title:'قائمة مقبلات',img:'appet',items:[
+ {id:'appet',title:'قائمة مقبلات',img:'appet',icon:'🧆',short:'مقبلات',items:[
   ['حمص',0.500],['متبل',0.500],['تبوله',0.500],['مقبلات مشكل',1.500]]},
- {id:'salads',title:'قائمة سلطات',img:'salads',items:[
+ {id:'salads',title:'قائمة سلطات',img:'salads',icon:'🥗',short:'سلطات',items:[
   ['صلاته فطوش',0.500],['صلاته يوناني',0.500],['صلاته افغاني خاص',0.500],['صلاته روب خيار',0.300]]},
- {id:'fish',title:'قائمة اسماك',img:'fish',items:[
+ {id:'fish',title:'قائمة اسماك',img:'fish',icon:'🐟',short:'أسماك',items:[
   ['سمك جذر',1.600],['سمك كبعد',1.600],['فيليه سمك',1.600],['سمك مقلي',1.600]]},
- {id:'grills',title:'قائمة مشويات',img:'grills',items:[
+ {id:'grills',title:'قائمة مشويات',img:'grills',icon:'🍖',short:'مشويات',items:[
   ['كباب لحم',0.600,'واحد سيخ'],['كباب دجاج',0.500,'واحد سيخ'],
   ['شيش طاوق',0.500,'واحد سيخ'],['تكه لحم',0.600,'واحد سيخ'],
   ['رباش مشوي',3.000,'شخص واحد']]},
- {id:'salona',title:'قائمة صالونه',img:'salona',items:[
+ {id:'salona',title:'قائمة صالونه',img:'salona',icon:'🍲',short:'صالونة',items:[
   ['صالونه لحم',2.000],['صالونه دجاج',1.200],['صالونه باميه',0.800],
   ['صالونه خضار مشكل',0.800],['صالونه عدس',0.800],['صالونه مصقع',0.800]]},
- {id:'dessert',title:'قائمة حلويات',img:'dessert',items:[
+ {id:'dessert',title:'قائمة حلويات',img:'dessert',icon:'🍰',short:'حلويات',items:[
   ['مهلبيه',0.300],['بقلاوه مشكل',0.800],['فستق تركي',1.000],['كيكه مع الحليب',0.800]]},
 ];
 const cart={};
@@ -413,7 +420,7 @@ document.querySelectorAll('[data-img]').forEach(el=>{if(window.IMG&&IMG[el.datas
 const nav=document.getElementById('catnav'),main=document.getElementById('menu');
 MENU.forEach(cat=>{
   const chip=document.createElement('button');
-  chip.className='chip';chip.textContent=cat.title;chip.dataset.target=cat.id;
+  chip.className='chip';chip.innerHTML=`<span class="ic">${cat.icon}</span>${cat.short}`;chip.dataset.target=cat.id;
   chip.onclick=()=>document.getElementById('sec-'+cat.id).scrollIntoView({behavior:'smooth'});
   nav.appendChild(chip);
   const sec=document.createElement('section');sec.id='sec-'+cat.id;sec.className='cat';
@@ -512,7 +519,11 @@ function toast(t){
 /* scrollspy */
 const spy=new IntersectionObserver(es=>{
   es.forEach(e=>{if(e.isIntersecting)
-    document.querySelectorAll('.chip').forEach(ch=>ch.classList.toggle('on',ch.dataset.target===e.target.id.replace('sec-','')));});
+    document.querySelectorAll('.chip').forEach(ch=>{
+      const on=ch.dataset.target===e.target.id.replace('sec-','');
+      ch.classList.toggle('on',on);
+      if(on)ch.scrollIntoView({behavior:'smooth',inline:'center',block:'nearest'});
+    });});
 },{rootMargin:'-45% 0px -50% 0px'});
 MENU.forEach(c=>spy.observe(document.getElementById('sec-'+c.id)));
 render();renderCart();
