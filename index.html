@@ -532,7 +532,7 @@ const CNS='shawaya-blady-bukhari-menu',CAPI='https://abacus.jasoncameron.dev/';
 const isLocal=/^(localhost|127\.)/.test(location.hostname);
 function cnt(key,hit){
   if(isLocal&&hit)return Promise.resolve(null);
-  return fetch(CAPI+(hit?'hit/':'get/')+CNS+'/'+key,{keepalive:!!hit}).then(r=>r.json()).then(j=>typeof j.value==='number'?j.value:null).catch(()=>null);
+  return fetch(CAPI+(hit?'hit/':'get/')+CNS+'/'+key,{keepalive:!!hit}).then(r=>(!hit&&r.status===404)?{value:0}:r.json()).then(j=>typeof j.value==='number'?j.value:null).catch(()=>null);
 }
 function setStat(id,v){const e=document.getElementById(id);if(e)e.textContent=v==null?'—':v.toLocaleString('en-US');}
 function loadStats(){
