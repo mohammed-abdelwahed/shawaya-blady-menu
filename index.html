@@ -533,6 +533,22 @@ function cnt(key,hit){
   if(isLocal&&hit)return Promise.resolve(null);
   return fetch(CAPI+(hit?'hit/':'get/')+CNS+'/'+key,{keepalive:!!hit}).then(r=>(!hit&&r.status===404)?{value:0}:r.json()).then(j=>typeof j.value==='number'?j.value:null).catch(()=>null);
 }
+function pendGet(){try{return parseInt(localStorage.getItem('sb-po')||'0',10)||0}catch(e){return 0}}
+function pendSet(n){try{localStorage.setItem('sb-po',String(Math.max(0,n)))}catch(e){}}
+let flushing=false;
+function flushOrders(){
+  if(flushing||isLocal||pendGet()<=0)return;
+  flushing=true;
+  fetch(CAPI+'hit/'+CNS+'/orders',{cache:'no-store'}).then(r=>r.json()).then(j=>{
+    if(typeof j.value==='number'){pendSet(pendGet()-1);}
+    flushing=false;
+    if(pendGet()>0)flushOrders();else loadStats();
+  }).catch(()=>{flushing=false;});
+}
+function queueOrderHit(){pendSet(pendGet()+1);flushOrders();setTimeout(flushOrders,3000);}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')flushOrders();});
+window.addEventListener('pageshow',flushOrders);
+window.addEventListener('online',flushOrders);
 function setStat(id,v){const e=document.getElementById(id);if(e)e.textContent=v==null?'—':v.toLocaleString('en-US');}
 function loadStats(){
   [['visits','stVisits'],['orders','stOrders']].forEach(([k,id])=>cnt(k,false).then(v=>setStat(id,v)));
@@ -543,7 +559,7 @@ function loadStats(){
 }catch(e){}
   const jobs=[];
   if(newSession)jobs.push(cnt('visits',true));
-  Promise.all(jobs).then(loadStats);
+  Promise.all(jobs).then(()=>{flushOrders();loadStats();});
 })();
 /* assign images */
 document.querySelectorAll('[data-i2]').forEach(el=>{if(window.IMG2&&IMG2[el.dataset.i2])el.src=IMG2[el.dataset.i2];});
@@ -684,7 +700,7 @@ function sendOrder(){
   const nt=(document.getElementById('custNotes')||{}).value?.trim();
   if(nm)msg+='👤 الاسم: '+nm+'\n';
   if(nt)msg+='📝 ملاحظات: '+nt+'\n';
-  cnt('orders',true);
+  queueOrderHit();
   window.open('https://wa.me/'+WA_NUMBER+'?text='+encodeURIComponent(msg),'_blank');
 }
 function inquire(what){
