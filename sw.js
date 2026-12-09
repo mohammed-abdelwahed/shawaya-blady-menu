@@ -1,4 +1,4 @@
-const C = 'shawaya-v14';
+const C = 'shawaya-v15';
 const ASSETS = ['./', 'index.html', 'imgs.js', 'imgs2.js', 'imgs3.js', 'manifest.webmanifest', 'icon.svg'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(C).then(c => c.addAll(ASSETS)).then(() => self.skipWaiting()));
