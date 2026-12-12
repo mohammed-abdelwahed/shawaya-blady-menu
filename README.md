@@ -4,6 +4,8 @@
 
 قائمة رقمية تفاعلية لمطعم **شواية بلادي البخاري** في الخابورة، سلطنة عُمان. صُممت لتفتح بسرعة من رمز QR على الهاتف، وتعرض الأصناف والأسعار بواجهة عربية واضحة، ثم تجمع الطلب وترسله عبر WhatsApp.
 
+<img width="390" alt="قائمة شواية بلادي على الهاتف" src="docs/screenshot.png" />
+
 An interactive QR menu for **Shawaya Blady Al-Bukhari Restaurant** in Al Khaburah, Oman. It opens quickly on a phone, presents the menu in a clear Arabic interface, and sends the selected order through WhatsApp.
 
 ## المميزات | Features
