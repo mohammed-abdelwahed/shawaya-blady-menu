@@ -29,6 +29,12 @@ python3 -m http.server 8000
 
 ثم افتح `http://localhost:8000`.
 
+## تحديث القائمة | Updating the menu
+
+بعد تعديل الأصناف أو الأسعار أو الصور، حدّث اسم الكاش `C` في `sw.js` (مثلًا من `shawaya-v15` إلى `shawaya-v16`) قبل النشر. ده بيجبر هواتف العملاء على تنزيل النسخة الجديدة بدل الاستمرار على القائمة المخزنة.
+
+After changing items, prices, or images, bump the cache name `C` in `sw.js` before publishing so customer phones download the new menu instead of keeping the cached one.
+
 ## الحقوق وإعادة الاستخدام | License and reuse
 
 جميع الحقوق محفوظة للمؤلف والعميل. هذا المشروع مصنوع لمطعم محدد؛ يُرجى الاستئذان قبل إعادة استخدام الكود أو الهوية أو الصور أو بيانات القائمة.
